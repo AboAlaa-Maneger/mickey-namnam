@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#120617" />
+  <title>لميكي ❤️</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: "Cairo", system-ui, -apple-system, sans-serif;
+    }
+
+    body {
+      min-height: 100vh;
+      background: radial-gradient(circle at top, #2a0d2e 0%, #120617 55%, #070309 100%);
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+      overflow-x: hidden;
+      position: relative;
+    }
+
+    .hearts-bg,
+    .rain-layer {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+      z-index: 0;
+    }
+
+    .heart-float {
+      position: absolute;
+      bottom: -40px;
+      animation: floatUp linear infinite;
+      opacity: 0.7;
+    }
+
+    @keyframes floatUp {
+      0% { transform: translateY(0) scale(0.8); opacity: 0; }
+      20% { opacity: 0.8; }
+      100% { transform: translateY(-110vh) scale(1.25); opacity: 0; }
+    }
+
+    .card {
+      width: 100%;
+      max-width: 440px;
+      background: rgba(25, 10, 32, 0.82);
+      border: 1px solid rgba(255, 105, 180, 0.35);
+      box-shadow: 0 0 35px rgba(255, 45, 149, 0.22);
+      backdrop-filter: blur(12px);
+      border-radius: 24px;
+      padding: 26px 20px;
+      text-align: center;
+      position: relative;
+      z-index: 2;
+    }
+
+    .screen { display: none; }
+    .screen.active { display: block; animation: fadeIn 0.35s ease; }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    h1,
+    h2 {
+      color: #ff85c2;
+      text-shadow: 0 0 14px rgba(255, 64, 160, 0.55);
+      margin-bottom: 12px;
+    }
+
+    p.sub {
+      color: #f3d4e8;
+      font-size: 15px;
+      line-height: 1.7;
+      margin-bottom: 18px;
+    }
+
+    .options {
+      display: grid;
+      gap: 11px;
+      margin-top: 14px;
+      position: relative;
+      min-height: 140px;
+    }
+
+    button {
+      border: none;
+      border-radius: 14px;
+      padding: 13px 18px;
+      font-size: 16px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform 0.18s ease, box-shadow 0.2s ease;
+    }
+
+    button:focus-visible {
+      outline: 3px solid #ffd166;
+      outline-offset: 3px;
+    }
+
+    .btn-main {
+      background: linear-gradient(135deg, #ff2e93, #9d4edd);
+      color: #fff;
+      box-shadow: 0 0 18px rgba(255, 46, 147, 0.45);
+      width: 100%;
+      margin-top: 14px;
+    }
+
+    .opt-btn {
+      background: rgba(255, 255, 255, 0.08);
+      color: #fff;
+      border: 1px solid rgba(255, 133, 194, 0.4);
+    }
+
+    .opt-btn:hover { background: rgba(255, 46, 147, 0.28); }
+
+    .runaway-btn {
+      background: linear-gradient(135deg, #ff4d6d, #c9184a);
+      color: #fff;
+      position: relative;
+      z-index: 5;
+      box-shadow: 0 0 18px rgba(255, 77, 109, 0.55);
+    }
+
+    .msg {
+      margin-top: 14px;
+      min-height: 28px;
+      font-size: 14px;
+      color: #ffd166;
+      font-weight: 600;
+    }
+
+    .shake { animation: shake 0.38s ease; }
+
+    @keyframes shake {
+      0%, 100% { transform: translateX(0); }
+      25% { transform: translateX(-8px); }
+      50% { transform: translateX(8px); }
+      75% { transform: translateX(-6px); }
+    }
+
+    .photo-frame {
+      width: 100%;
+      max-height: 360px;
+      object-fit: cover;
+      border-radius: 18px;
+      border: 2px solid #ff66b3;
+      box-shadow: 0 0 26px rgba(255, 102, 179, 0.5);
+      margin: 12px 0 16px;
+    }
+
+    .big-love {
+      font-size: 32px;
+      line-height: 1.4;
+      color: #ff70b8;
+      text-shadow: 0 0 24px rgba(255, 64, 160, 0.85);
+    }
+
+    .progress { font-size: 13px; color: #d8a7c7; margin-bottom: 8px; }
+
+    @media (prefers-reduced-motion: reduce) {
+      *,
+      *::before,
+      *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        scroll-behavior: auto !important;
+        transition-duration: 0.01ms !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="hearts-bg" id="heartsBg" aria-hidden="true"></div>
+  <div class="rain-layer" id="rainLayer" aria-hidden="true"></div>
+
+  <main class="card" id="mainCard">
+    <section class="screen active" id="screen-start">
+      <h1>أهلاً يا ميكي ❤️</h1>
+      <p class="sub">عشان تعدي وتوصل للمفاجأة، لازم تجاوب صح على 5 أسئلة خفيفة من نمنم.</p>
+      <button class="btn-main" type="button" onclick="startQuiz()">يلا نبدأ ✨</button>
+    </section>
+
+    <section class="screen" id="screen-quiz" aria-live="polite">
+      <div class="progress" id="qProgress">سؤال 1 من 5</div>
+      <h2 id="qTitle"></h2>
+      <div class="options" id="qOptions"></div>
+      <div class="msg" id="qMsg" role="status" aria-live="polite"></div>
+    </section>
+
+    <section class="screen" id="screen-wife">
+      <h2>خلاص مفيش مفر 😉</h2>
+      <p class="sub" style="font-size:20px; color:#fff;">طالما مصممة كدا إنتي هتبقي زوجة نمنم حبيبك يا سمسم</p>
+      <button class="btn-main" type="button" onclick="showScreen('screen-love')">التالي ❤️</button>
+    </section>
+
+    <section class="screen" id="screen-love">
+      <div class="big-love">بحبك يا ملك ❤️</div>
+      <p class="sub">القلوب دي كلها قليلة عليكي.</p>
+      <button class="btn-main" type="button" onclick="showPhotoScreen(1)">التالي ✨</button>
+    </section>
+
+    <section class="screen" id="screen-photo1">
+      <p class="sub" style="font-weight:700; color:#ffd6eb;">ربنا يرزقني بيكي يا أحلى حاجة في الدنيا ( Mickey )</p>
+      <img class="photo-frame" src="photo-1.jpg" alt="صورتنا الأولى" />
+      <button class="btn-main" type="button" onclick="showPhotoScreen(2)">التالي ➡️</button>
+    </section>
+
+    <section class="screen" id="screen-photo2">
+      <p class="sub" style="font-weight:700; color:#ffd6eb;">ربنا يرزقني بيكي يا أحلى حاجة في الدنيا ( Mickey )</p>
+      <img class="photo-frame" src="photo-2.jpg" alt="صورتنا الثانية" />
+      <button class="btn-main" type="button" onclick="location.reload()">نعيد تاني 🔄</button>
+    </section>
+  </main>
+
+  <script>
+    const questions = [
+      {
+        q: "أول يوم اتقابلنا فيه كان إمتى؟",
+        options: ["20/1/2025", "21/1/2025", "20/1/2024", "22/1/2025"],
+        correct: "20/1/2025",
+        wrongMsg: "لأ ركزي يا قمر.. التاريخ ده مش مظبوط 😉",
+        successMsg: "صح يا روحي، ده أول يوم في حكاية أجمل حاجة في حياتي ❤️"
+      },
+      {
+        q: "إيه أكتر أكلة بحب أكلها؟",
+        options: ["سمسم", "ميكي", "البشاميل", "حاجة تانية مميزة 😉"],
+        correct: "حاجة تانية مميزة 😉",
+        wrongMsg: "قربتي بس مش دي.. اختاري الحاجة المميزة 😉",
+        successMsg: "برافو يا ميكي، أنتِ أكتر حاجة مميزة وحلوة عندي ✨"
+      },
+      {
+        q: "هل لو رجع بينا الزمن هتحبي أبو علاء تاني؟",
+        options: ["آه", "نعم", "أكيد", "طبعاً"],
+        anyCorrect: true,
+        successMsg: "وأنا كمان هختارك تاني وفي كل عمر وجيل بحبك يا ملكي 💖"
+      },
+      {
+        q: "عُمرك حسيتي إننا مش مناسبين لبعض؟",
+        options: ["آه", "لأ طبعاً"],
+        anyCorrect: true,
+        successMsg: "صح، إحنا اتنين روحنا واحدة وقلوبنا دايمًا سوا 💞"
+      },
+      {
+        q: "تتجوزيني؟",
+        runaway: true,
+        maxEscapes: 4
+      }
+    ];
+
+    let currentQ = 0;
+    let escapes = 0;
+    let rainInterval = null;
+    const proposalMessages = [
+      "معلش يا روحي، عيني بس بتجرّب قلبك لحد ما يقول آه 😍",
+      "دوري، أنا مش هستسلم لحد ما أخليك ملكة قلبي للأبد 👑",
+      "قولّي آه يا سمسم، أنا وعدت قلبي إنه ما يفرحش بحد غيرك 💕",
+      "إزيك بتردي لحد كده؟ قولي لسه مكمل معايا؟ يا حبي ❤️",
+      "أنا مستنيك تقولّي إيه طبعًا… بحبك أكتر مما تتخيلي 💗"
+    ];
+
+    function showScreen(id) {
+      document.querySelectorAll(".screen").forEach(screen => screen.classList.remove("active"));
+      document.getElementById(id).classList.add("active");
+    }
+
+    function startQuiz() {
+      currentQ = 0;
+      escapes = 0;
+      showScreen("screen-quiz");
+      renderQuestion();
+    }
+
+    function renderQuestion() {
+      const item = questions[currentQ];
+      const card = document.getElementById("mainCard");
+      const optsEl = document.getElementById("qOptions");
+      const msgEl = document.getElementById("qMsg");
+
+      document.getElementById("qProgress").textContent = `سؤال ${currentQ + 1} من ${questions.length}`;
+      document.getElementById("qTitle").textContent = item.q;
+      optsEl.innerHTML = "";
+      msgEl.textContent = "";
+      optsEl.style.minHeight = item.runaway ? "230px" : "140px";
+
+      if (item.runaway) {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "runaway-btn";
+        btn.textContent = "لأ";
+        btn.onclick = () => {
+          escapes++;
+          if (escapes >= item.maxEscapes) {
+            burstHearts(28);
+            showScreen("screen-wife");
+            return;
+          }
+          const maxX = Math.max(20, optsEl.clientWidth - btn.offsetWidth - 10);
+          const maxY = Math.max(20, optsEl.clientHeight - btn.offsetHeight - 10);
+          btn.style.position = "absolute";
+          btn.style.left = `${Math.floor(Math.random() * maxX)}px`;
+          btn.style.top = `${Math.floor(Math.random() * maxY)}px`;
+          msgEl.textContent = proposalMessages[(escapes - 1) % proposalMessages.length];
+        };
+        optsEl.appendChild(btn);
+        return;
+      }
+
+      item.options.forEach(option => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "opt-btn";
+        btn.textContent = option;
+        btn.onclick = () => {
+          if (item.anyCorrect || option === item.correct) {
+            burstHearts(12);
+            msgEl.textContent = item.successMsg;
+            setTimeout(() => {
+              currentQ++;
+              if (currentQ < questions.length) {
+                renderQuestion();
+              } else {
+                showScreen("screen-wife");
+              }
+            }, 1500);
+          } else {
+            msgEl.textContent = item.wrongMsg || "إجابة غلط، جربي تاني 😉";
+            card.classList.remove("shake");
+            void card.offsetWidth;
+            card.classList.add("shake");
+          }
+        };
+        optsEl.appendChild(btn);
+      });
+    }
+
+    function burstHearts(count) {
+      const bg = document.getElementById("heartsBg");
+      const emojis = ["❤️", "💖", "💕", "💘", "✨"];
+      for (let i = 0; i < count; i++) {
+        const heart = document.createElement("div");
+        heart.className = "heart-float";
+        heart.textContent = emojis[Math.floor(Math.random() * emojis.length)];
+        heart.style.left = `${Math.random() * 100}%`;
+        heart.style.fontSize = `${18 + Math.random() * 20}px`;
+        heart.style.animationDuration = `${2.5 + Math.random() * 2.5}s`;
+        bg.appendChild(heart);
+        setTimeout(() => heart.remove(), 5000);
+      }
+    }
+
+    function startHeartRain() {
+      if (rainInterval) return;
+      const layer = document.getElementById("rainLayer");
+      const emojis = ["❤️", "💖", "💗", "💞", "💓"];
+      rainInterval = setInterval(() => {
+        const drop = document.createElement("div");
+        drop.className = "heart-float";
+        drop.style.bottom = "auto";
+        drop.style.top = "-30px";
+        drop.textContent = emojis[Math.floor(Math.random() * emojis.length)];
+        drop.style.left = `${Math.random() * 100}%`;
+        drop.style.fontSize = `${16 + Math.random() * 18}px`;
+        drop.style.animationName = "fallDown";
+        drop.style.animationDuration = `${2.2 + Math.random() * 2}s`;
+        layer.appendChild(drop);
+        setTimeout(() => drop.remove(), 4500);
+      }, 180);
+    }
+
+    const styleSheet = document.createElement("style");
+    styleSheet.textContent = `
+      @keyframes fallDown {
+        0% { transform: translateY(0) rotate(0deg); opacity: 0.95; }
+        100% { transform: translateY(112vh) rotate(25deg); opacity: 0.1; }
+      }
+    `;
+    document.head.appendChild(styleSheet);
+
+    function showPhotoScreen(num) {
+      startHeartRain();
+      showScreen(num === 1 ? "screen-photo1" : "screen-photo2");
+    }
+
+    setInterval(() => burstHearts(2), 1400);
+  </script>
+</body>
+</html>
